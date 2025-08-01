@@ -193,3 +193,8 @@ service vendor.audioadsprpcd_audiopd /vendor/bin/audioadsprpcd audiopd adsp
 
 on property:debug.high_touch_rate=*
     setprop persist.vendor.high_touch_rate ${debug.high_touch_rate}
+
+on property:vendor.post_boot.parsed=1
+    # dex2oat settings
+    setprop dalvik.vm.dex2oat-cpu-set 0,1,2,3,4,5,6
+    setprop dalvik.vm.dex2oat-threads 6
