@@ -51,6 +51,7 @@ qcom_ice.ko
 qcom-pmu-lib.ko
 dcvs_fp.ko
 qcom-dcvs.ko
+dcvs_boost.ko
 qcom_scmi_client.ko
 qcom_cpucp.ko
 cpucp_fast.ko
