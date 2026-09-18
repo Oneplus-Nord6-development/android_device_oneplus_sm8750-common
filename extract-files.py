@@ -48,7 +48,7 @@ blob_fixups: blob_fixups_user_type = {
         .add_needed('libshims_aidl_fingerprint_v3.oplus.so'),
     (
         'odm/bin/touchDaemon',
-        'odm/bin/hw/vendor-oplus-hardware-touch-V2-hbp5-service',
+        'odm/bin/hw/vendor-oplus-hardware-touch-V2-service',
         'odm/bin/hw/vendor.oplus.hardware.biometrics.fingerprint@2.1-service_uff',
         'vendor/bin/poweropt-service',
         'vendor/lib64/hw/libaudioeffecthal.qti.so',
@@ -63,7 +63,6 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/lib64/libpsmoptfeature.so',
         'vendor/lib64/libstandbyfeature.so',
         'vendor/lib64/libvideooptfeature.so',
-        'odm/bin/hw/vendor-oplus-hardware-touch-V2-hbp5-service',
     ): blob_fixup()
         .replace_needed('libtinyxml2.so', 'libtinyxml2-v34.so'),
     'odm/etc/init/init.network.rc': blob_fixup()
@@ -81,13 +80,7 @@ blob_fixups: blob_fixups_user_type = {
         .regex_replace(r'\n.*OPLUS_FEATURE_WIFI_FTM[\s\S]*?OPLUS_FEATURE_WIFI_FTM.*\n', ''),
     'vendor/etc/clstc_config_library.xml': blob_fixup()
         .regex_replace(r'\n.*OPLUS_FEATURE_DSIPLAY[\s\S]*?OPLUS_FEATURE_DSIPLAY.*\n', ''),
-    (
-        'vendor/etc/media_codecs_kera_v0.xml',
-        'vendor/etc/media_codecs_kera_v1.xml',
-        'vendor/etc/media_codecs_sun.xml',
-        'vendor/etc/media_codecs_tuna_v0.xml',
-        'vendor/etc/media_codecs_tuna_v1.xml',
-    ): blob_fixup()
+    'vendor/etc/media_codecs_sun.xml': blob_fixup()
         .regex_replace('.*media_codecs_(google_audio|google_c2|google_telephony|google_video|vendor_audio).*\n', ''),
     'vendor/etc/seccomp_policy/gnss@2.0-qsap-location.policy': blob_fixup()
         .add_line_if_missing('sched_get_priority_min: 1')
