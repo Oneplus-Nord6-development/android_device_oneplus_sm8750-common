@@ -886,6 +886,14 @@ vendor/bin/time_daemon
 vendor/etc/init/init.time_daemon.rc
 vendor/lib64/libtime_genoff.so
 
+# Touch
+odm/bin/hw/vendor-oplus-hardware-touch-V2-hbp5-service|4b029b8f64c7784bf7e5c80bb57b2a771f20362b|cee727830cee5395ea57f2e01506a2548644ee3f
+odm/bin/touchDaemon|6f48315dfcf66428bef85934216c7ab3679a34d2|f91d9eb4b7f336fac46cc4ecb4539b9c50f93332
+odm/etc/init/init.touchDaemon.rc|ddee903c9d324c0a74cbde2b1a669c1d715a8ea2
+odm/etc/init/vendor-oplus-hardware-touch-V2-hbp5-service.rc|3ea55207cc3d5da425ae38f61d1d8aaabcfe2643
+odm/etc/vintf/manifest/manifest_touch_aidl.xml|533fa17a03339bb0ddb42029e20fd9b20e530101
+odm/lib64/libtensorflowlite_oplus.so|63e4202be5edb8eae61dbc6958e3e1127996d903
+
 # Video
 vendor/lib64/libstreamparser.so
 vendor/lib64/libvideotxr.so

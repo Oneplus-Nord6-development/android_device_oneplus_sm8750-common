@@ -252,6 +252,8 @@ if [ -f /proc/touchpanel/game_switch_enable ]; then
 	echo 1 > /proc/touchpanel/game_switch_enable
 	echo 1 > /proc/touchpanel/high_frame_enable
 	echo 1 > /proc/touchpanel/game_mode
+	[ -f /proc/touchpanel/smooth_level ] && echo 16 > /proc/touchpanel/smooth_level
+	[ -f /proc/touchpanel/sensitive_level ] && echo 16 > /proc/touchpanel/sensitive_level
 fi
 
 setprop vendor.post_boot.parsed 1
