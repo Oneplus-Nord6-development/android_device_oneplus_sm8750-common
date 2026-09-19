@@ -62,7 +62,7 @@ if [ -d /proc/sys/walt ]; then
 	echo 0x00 > /sys/devices/system/cpu/cpu0/core_ctl/assist_cpu_misfit_mask
 
 	# Core control parameters for gold+
-	echo 0 > /sys/devices/system/cpu/cpu6/core_ctl/min_cpus
+	echo 1 > /sys/devices/system/cpu/cpu6/core_ctl/min_cpus
 	echo 60 > /sys/devices/system/cpu/cpu6/core_ctl/busy_up_thres
 	echo 30 > /sys/devices/system/cpu/cpu6/core_ctl/busy_down_thres
 	echo 100 > /sys/devices/system/cpu/cpu6/core_ctl/offline_delay_ms
@@ -81,8 +81,8 @@ if [ -d /proc/sys/walt ]; then
 	echo 0x00 > /proc/sys/walt/sched_sbt_pause_cpus
 
 	# Setting b.L scheduler parameters
-	echo 95 > /proc/sys/walt/sched_upmigrate
-	echo 85 > /proc/sys/walt/sched_downmigrate
+	echo 75 > /proc/sys/walt/sched_upmigrate
+	echo 65 > /proc/sys/walt/sched_downmigrate
 
 	# By setting group upmigrate/downmigrate to 0, colocation is disabled.
 	echo 0 > /proc/sys/walt/sched_group_downmigrate
@@ -126,11 +126,11 @@ if [ -d /proc/sys/walt ]; then
 
 	# configure input boost settings
 	if [ $rev == "1.0" ] || [ $rev == "1.1" ]; then
-		echo 864000 0 0 0 0 0 0 0 > /proc/sys/walt/input_boost/input_boost_freq
+		echo 1344000 1344000 1344000 1344000 1344000 1344000 1651200 1651200 > /proc/sys/walt/input_boost/input_boost_freq
 	else
-		echo 864000 0 0 0 0 0 0 0 > /proc/sys/walt/input_boost/input_boost_freq
+		echo 1344000 1344000 1344000 1344000 1344000 1344000 1651200 1651200 > /proc/sys/walt/input_boost/input_boost_freq
 	fi
-	echo 100 > /proc/sys/walt/input_boost/input_boost_ms
+	echo 250 > /proc/sys/walt/input_boost/input_boost_ms
 
 	echo "walt" > /sys/devices/system/cpu/cpufreq/policy0/scaling_governor
 	echo "walt" > /sys/devices/system/cpu/cpufreq/policy6/scaling_governor
@@ -144,13 +144,13 @@ if [ -d /proc/sys/walt ]; then
 	echo 1 > /sys/devices/system/cpu/cpufreq/policy6/walt/pl
 
 	if [ $rev == "1.0" ] || [ $rev == "1.1" ]; then
-		echo 787200 > /sys/devices/system/cpu/cpufreq/policy0/walt/rtg_boost_freq
-		echo 902400 > /sys/devices/system/cpu/cpufreq/policy6/walt/rtg_boost_freq
+		echo 1344000 > /sys/devices/system/cpu/cpufreq/policy0/walt/rtg_boost_freq
+		echo 1651200 > /sys/devices/system/cpu/cpufreq/policy6/walt/rtg_boost_freq
 		echo 1344000 > /sys/devices/system/cpu/cpufreq/policy0/walt/hispeed_freq
 		echo 2380800 > /sys/devices/system/cpu/cpufreq/policy6/walt/hispeed_freq
 	else
-		echo 787200 > /sys/devices/system/cpu/cpufreq/policy0/walt/rtg_boost_freq
-		echo 902400 > /sys/devices/system/cpu/cpufreq/policy6/walt/rtg_boost_freq
+		echo 1344000 > /sys/devices/system/cpu/cpufreq/policy0/walt/rtg_boost_freq
+		echo 1651200 > /sys/devices/system/cpu/cpufreq/policy6/walt/rtg_boost_freq
 		echo 1344000 > /sys/devices/system/cpu/cpufreq/policy0/walt/hispeed_freq
 		echo 2380800 > /sys/devices/system/cpu/cpufreq/policy6/walt/hispeed_freq
 	fi
@@ -171,7 +171,7 @@ else
 fi
 
 # Reset the RT boost, which is 1024 (max) by default.
-echo 0 > /proc/sys/kernel/sched_util_clamp_min_rt_default
+echo 512 > /proc/sys/kernel/sched_util_clamp_min_rt_default
 
 # cpuset parameters
 echo 0-5 > /dev/cpuset/background/cpus
@@ -246,9 +246,12 @@ case "$console_config" in
 		echo "Enable console config to $console_config"
 		echo 0 > /proc/sys/kernel/printk
 	;;
-	*)
-		echo "Enable console config to $console_config"
-	;;
 esac
+
+if [ -f /proc/touchpanel/game_switch_enable ]; then
+	echo 1 > /proc/touchpanel/game_switch_enable
+	echo 1 > /proc/touchpanel/high_frame_enable
+	echo 1 > /proc/touchpanel/game_mode
+fi
 
 setprop vendor.post_boot.parsed 1
