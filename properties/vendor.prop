@@ -141,6 +141,7 @@ debug.sf.auto_latch_unsignaled=1
 debug.sf.early.app.duration.144=10333333
 debug.sf.early.app.duration.165=4500000
 debug.sf.early.app.duration.60=16666666
+debug.sf.early.app.duration.165=4500000
 debug.sf.early.app.duration=13666666
 debug.sf.earlyGl.app.duration.144=10333333
 debug.sf.earlyGl.app.duration.165=4500000
