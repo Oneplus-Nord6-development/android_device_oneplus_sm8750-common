@@ -520,6 +520,14 @@ vendor/bin/pm-service
 vendor/lib64/libperipheral_client.so
 
 # Performance
+# QTI perf HAL framework (android.util.BoostFramework)
+system/framework/QPerformance.jar;BOOT_JAR|d7a3eecc9239236c4778843bf58523b484a249a9
+system/framework/UxPerformance.jar;BOOT_JAR|5e846aa8b8ae204d3557d078e648c9390917e142
+system/framework/QXPerformance.jar|0e97ea4f975f66d79da9e5e687edd00dab05181b
+system/lib64/vendor.qti.hardware.perf2-V1-ndk.so;MODULE_SUFFIX=_system|c8be783ba3b67826baf436afeae398bfb47fa14b
+system_ext/lib64/libqti-perfd-client_system.so|06b3449a12fcc5d9195863eddc21d3376a735c43
+system_ext/lib64/libqti_performance.so|bdcdab683a5dc11982f566f8bd1faf720501567e
+system_ext/lib64/vendor.qti.hardware.iop@2.0.so|8e9260b8d846d51de1caaaedee2df8e5bf971f5e
 vendor/bin/hw/vendor.qti.hardware.perf2-hal-service
 vendor/bin/poweropt-service
 vendor/bin/qlm-service
