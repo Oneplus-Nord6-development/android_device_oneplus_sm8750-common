@@ -179,9 +179,6 @@ echo 0 > /proc/sys/kernel/sched_util_clamp_min_rt_default
 
 # cpuset parameters
 echo 0-1 5-6 > /dev/cpuset/background/cpus
-#ifdef OPLUS_FEATURE_MM
-echo 0-6 > /dev/cpuset/kswapd-like/cpus
-#endif
 echo 0-1 5-6 > /dev/cpuset/system-background/cpus
 
 # configure bus-dcvs
