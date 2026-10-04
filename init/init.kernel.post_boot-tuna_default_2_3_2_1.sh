@@ -154,11 +154,6 @@ if [ -d /proc/sys/walt ]; then
 	echo 1190400 > /sys/devices/system/cpu/cpufreq/policy2/walt/hispeed_freq
 	echo 1190400 > /sys/devices/system/cpu/cpufreq/policy5/walt/hispeed_freq
 	echo 1478400 > /sys/devices/system/cpu/cpufreq/policy7/walt/hispeed_freq
-
-	echo 883200 > /sys/devices/system/cpu/cpufreq/policy0/walt/hispeed_cond_freq
-	echo 940800 > /sys/devices/system/cpu/cpufreq/policy2/walt/hispeed_cond_freq
-	echo 940800 > /sys/devices/system/cpu/cpufreq/policy5/walt/hispeed_cond_freq
-	echo 480000 > /sys/devices/system/cpu/cpufreq/policy7/walt/hispeed_cond_freq
 else
 	echo "schedutil" > /sys/devices/system/cpu/cpufreq/policy0/scaling_governor
 	echo "schedutil" > /sys/devices/system/cpu/cpufreq/policy2/scaling_governor
