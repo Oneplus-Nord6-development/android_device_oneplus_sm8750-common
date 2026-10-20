@@ -496,12 +496,32 @@ vendor/bin/pm-proxy
 vendor/bin/pm-service
 vendor/lib64/libperipheral_client.so
 
+# Performance (system) - from OnePlus Nord 6 CPH2793_16.0.5.1200(EX01)
+system/framework/QPerformance.jar;BOOT_JAR|d7a3eecc9239236c4778843bf58523b484a249a9
+system/framework/QXPerformance.jar|0e97ea4f975f66d79da9e5e687edd00dab05181b
+system/framework/UxPerformance.jar;BOOT_JAR|5e846aa8b8ae204d3557d078e648c9390917e142
+system/lib64/vendor.qti.hardware.perf2-V1-ndk.so|c8be783ba3b67826baf436afeae398bfb47fa14b
+system_ext/bin/perfservice|95220ee5b0fe10b7cd63fcd091c8f26e2526a2b9
+system_ext/etc/init/perfservice.rc|2f9292180ddafd8d7c093b24485ed80458331a29
+system_ext/etc/seccomp_policy/perfservice.policy|0101969bfecbb5b93b90156c1092c2d221a18083|48863eb9d38871080435fa41a5ea4e2effab5618
+system_ext/lib64/libdolphin.so|4c9ce43fffb915aa270ced1cf91c8b1a1c7d44f7
+system_ext/lib64/libqti-at.so|2877d9f71c455a28d05d99afb6e2258269484a24
+system_ext/lib64/libqti-iopd-client_system.so|c5677a84d7ba5a5a67399a02ee439300f0008e5c
+system_ext/lib64/libqti-perfd-client_system.so|06b3449a12fcc5d9195863eddc21d3376a735c43
+system_ext/lib64/libqti_performance.so|bdcdab683a5dc11982f566f8bd1faf720501567e
+system_ext/lib64/libtrigger-handler.so|09b347e9d7e94801690cee48b7a7ca7ca1b82c24
+system_ext/lib64/vendor.qti.hardware.iop@2.0.so|8e9260b8d846d51de1caaaedee2df8e5bf971f5e
+system_ext/lib64/vendor.qti.qspmhal-V1-ndk.so|5afaee7bb8b3fb13a20a46652ed94001da137e39
+system_ext/lib64/vendor.qti.qspmhal@1.0.so|b6bfc58892ab192ebf2e9a21c44b779152d148b7
+
 # Performance
 vendor/bin/hw/vendor.qti.hardware.perf2-hal-service
 vendor/etc/init/vendor.qti.hardware.perf2-hal-service.rc
 vendor/etc/perf/commonresourceconfigs.xml
 vendor/etc/perf/commonsysnodesconfigs.xml
 vendor/etc/perf/perfboostsconfig.xml
+vendor/etc/perf/perfconfigstore.xml
+vendor/etc/perf/qapeconfigstore.xml
 vendor/etc/perf/targetconfig.xml
 vendor/etc/perf/targetresourceconfigs.xml
 vendor/etc/perf/targetsysnodesconfigs.xml
@@ -516,7 +536,7 @@ vendor/lib64/libqti-s3tf.so
 vendor/lib64/libqti-scenariod.so
 vendor/lib64/libqti-sslite.so
 vendor/lib64/libqti-util.so
-vendor/lib64/vendor.qti.hardware.perf2-V1-ndk.so
+vendor/lib64/vendor.qti.hardware.perf2-V1-ndk.so;MODULE_SUFFIX=_vendor
 
 # Power-off alarm
 vendor/bin/hw/vendor.qti.hardware.alarm-service
@@ -615,7 +635,7 @@ vendor/etc/init/vendor.qti.qspmhal-service.rc
 vendor/etc/seccomp_policy/qspm.policy
 vendor/etc/vintf/manifest/vendor.qti.qspmhal-service.xml
 vendor/lib64/libqspm-mem-utils-vendor.so
-vendor/lib64/vendor.qti.qspmhal-V1-ndk.so
+vendor/lib64/vendor.qti.qspmhal-V1-ndk.so;MODULE_SUFFIX=_vendor
 vendor/lib64/vendor.qti.qspmhal-impl.so
 
 # QSEECOM
