@@ -123,8 +123,8 @@ if [ -d /proc/sys/walt ]; then
 	echo 0 > /proc/sys/walt/sched_boost
 
 	# configure input boost settings
-	echo 1075200 0 0 0 0 0 0 0 > /proc/sys/walt/input_boost/input_boost_freq
-	echo 40 > /proc/sys/walt/input_boost/input_boost_ms
+	echo 1075200 0 1190400 0 0 1190400 0 0 > /proc/sys/walt/input_boost/input_boost_freq
+	echo 120 > /proc/sys/walt/input_boost/input_boost_ms
 
 	echo "walt" > /sys/devices/system/cpu/cpufreq/policy0/scaling_governor
 	echo "walt" > /sys/devices/system/cpu/cpufreq/policy2/scaling_governor
@@ -141,13 +141,13 @@ if [ -d /proc/sys/walt ]; then
 	echo 0 > /sys/devices/system/cpu/cpufreq/policy7/walt/up_rate_limit_us
 
 	echo 0 > /sys/devices/system/cpu/cpufreq/policy0/walt/pl
-	echo 0 > /sys/devices/system/cpu/cpufreq/policy2/walt/pl
-	echo 0 > /sys/devices/system/cpu/cpufreq/policy5/walt/pl
+	echo 1 > /sys/devices/system/cpu/cpufreq/policy2/walt/pl
+	echo 1 > /sys/devices/system/cpu/cpufreq/policy5/walt/pl
 	echo 0 > /sys/devices/system/cpu/cpufreq/policy7/walt/pl
 
 	echo 614400 > /sys/devices/system/cpu/cpufreq/policy0/walt/rtg_boost_freq
-	echo 633600 > /sys/devices/system/cpu/cpufreq/policy2/walt/rtg_boost_freq
-	echo 633600 > /sys/devices/system/cpu/cpufreq/policy5/walt/rtg_boost_freq
+	echo 1190400 > /sys/devices/system/cpu/cpufreq/policy2/walt/rtg_boost_freq
+	echo 1190400 > /sys/devices/system/cpu/cpufreq/policy5/walt/rtg_boost_freq
 	echo 0 > /sys/devices/system/cpu/cpufreq/policy7/walt/rtg_boost_freq
 
 	echo 1075200 > /sys/devices/system/cpu/cpufreq/policy0/walt/hispeed_freq
