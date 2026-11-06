@@ -224,6 +224,10 @@ ro.vendor.perf.scroll_opt=1
 ro.vendor.qspm.enable=true
 vendor.perf.framepacing.enable=1
 vendor.perf.framepacing.window_apis=0x04
+log.tag.PERFHAL-CLIENT=S
+log.tag.PERFHAL-OPTSHANDLER=S
+log.tag.PERFHAL-RESOURCEQS=S
+log.tag.PERFHAL-WLC-SCENARIO=S
 
 # Radio
 persist.radio.multisim.config=dsds
