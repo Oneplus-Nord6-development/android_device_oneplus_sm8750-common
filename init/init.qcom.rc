@@ -829,3 +829,12 @@ on property:vendor.opengles.version=*
 #Set gpu available frequencies property
 on property:vendor.gpu.available_frequencies=*
     setprop ro.vendor.gpu.available_frequencies ${vendor.gpu.available_frequencies}
+
+on property:persist.sys.io_scheduler=none
+    write /sys/block/sda/queue/scheduler none
+
+on property:persist.sys.io_scheduler=mq-deadline
+    write /sys/block/sda/queue/scheduler mq-deadline
+
+on property:persist.sys.io_scheduler=kyber
+    write /sys/block/sda/queue/scheduler kyber
