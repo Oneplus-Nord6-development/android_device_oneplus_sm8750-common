@@ -14,7 +14,7 @@
     <!-- Whether the face HAL supports the require attention feature -->
     <bool name="config_face_attention_supported">false</bool>
 
-    <!-- Whether the device applies persist.sys.io_scheduler to its storage -->
-    <bool name="config_ioSchedulerSwitch">true</bool>
+    <!-- Whether the device applies persist.sys.cpu_governor and persist.sys.io_scheduler -->
+    <bool name="config_kernelTunables">true</bool>
 
 </resources>
