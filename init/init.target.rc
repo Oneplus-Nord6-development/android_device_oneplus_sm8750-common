@@ -190,3 +190,6 @@ service vendor.audioadsprpcd_audiopd /vendor/bin/audioadsprpcd audiopd adsp
     user media
     group media
     setenv ADSP_LIBRARY_PATH ";/system/lib/rfsa/adsp;/system/vendor/lib/rfsa/adsp;/dsp;/vendor/dsp;/odm/lib/rfsa/adsp;/vendor/lib/rfsa/adsp"
+
+on property:debug.high_touch_rate=*
+    setprop persist.vendor.high_touch_rate ${debug.high_touch_rate}
