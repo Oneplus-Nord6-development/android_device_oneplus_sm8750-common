@@ -6,6 +6,9 @@
 # Add common definitions for Qualcomm
 $(call inherit-product, hardware/qcom-caf/common/common.mk)
 
+# Skip legacy thermal HAL, built from hardware/qcom-caf/sm8750/thermal
+PRODUCT_SOURCE_ROOT_DIRS += -hardware/qcom-caf/thermal
+
 # A/B
 $(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota/launch_with_vendor_ramdisk.mk)
 
@@ -422,6 +425,9 @@ PRODUCT_COPY_FILES += \
 # Thermal
 PRODUCT_PACKAGES += \
     android.hardware.thermal-service.qti
+
+PRODUCT_SOONG_NAMESPACES += \
+    hardware/qcom-caf/sm8750/thermal
 
 # Touch
 ifneq ($(TARGET_IS_TABLET),true)
