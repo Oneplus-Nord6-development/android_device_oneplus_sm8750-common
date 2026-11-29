@@ -436,6 +436,7 @@ else
 fi
 
 cur_version_info=`cat /vendor/firmware_mnt/verinfo/ver_info.txt`
+setprop ro.vendor.mpss.version "$(sed -n 's/.*"modem": *"\(MPSS[^"]*\)".*/\1/p' /vendor/firmware_mnt/verinfo/ver_info.txt)"
 if [ ! -f /vendor/firmware_mnt/verinfo/ver_info.txt -o "$prev_version_info" != "$cur_version_info" ]; then
     # add W for group recursively before delete
     chmod g+w -R /data/vendor/modem_config/*
