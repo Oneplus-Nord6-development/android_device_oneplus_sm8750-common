@@ -436,6 +436,7 @@ PRODUCT_PACKAGES += \
     vendor.lineage.touch@1.0-service.oplus
 
 $(call soong_config_set,OPLUS_LINEAGE_TOUCH_HAL,INCLUDE_DIR,$(LOCAL_PATH)/touch/include)
+$(call soong_config_set_bool,OPLUS_LINEAGE_TOUCH_HAL,ALWAYS_ON_TAPS,true)
 endif
 
 # Update engine
